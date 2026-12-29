@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prime Working — Admin</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ============ login ============ -->
+  <div id="login-view" class="login-wrap">
+    <div class="login-card">
+      <img src="../assets/logo-light.png" alt="Prime Working" class="login-logo" width="566" height="208">
+      <h1>Admin sign in</h1>
+      <p class="login-sub">Views, inquiries and security for the Prime Working site.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" autocomplete="current-password" required autofocus>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%">Sign in</button>
+      </form>
+      <p id="login-error" class="login-error" role="alert" hidden></p>
+      <p class="login-note">Demo-grade: single admin account · 24-hour session · no TLS</p>
+    </div>
+  </div>
+
+  <!-- ============ dashboard ============ -->
+  <div id="dash" hidden>
+    <header class="admin-top">
+      <div class="wrap top-inner">
+        <div class="top-brand">
+          <img src="../assets/logo-light.png" alt="Prime Working" class="top-logo" width="566" height="208">
+          <span class="top-tag">Admin</span>
+        </div>
+        <div class="top-right">
+          <span id="live-dot" class="live-dot" title="Auto-refreshes every 10 seconds"></span>
+          <a href="/" target="_blank" rel="noopener" class="top-link">View site</a>
+          <button id="signout" type="button" class="top-link">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="attack-banner" class="attack-banner" hidden>
+      <div class="wrap banner-inner">
+        <span class="banner-dot" aria-hidden="true"></span>
+        <span id="attack-text" class="banner-text"></span>
+        <button id="attack-go" type="button" class="banner-go">Security →</button>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Admin sections">
+      <div class="wrap tabs-inner">
+        <button type="button" data-tab="overview" class="tab on">Overview</button>
+        <button type="button" data-tab="views" class="tab">Views</button>
+        <button type="button" data-tab="inquiries" class="tab">Inquiries
+          <span id="badge-inq" class="tab-badge" hidden></span></button>
+        <button type="button" data-tab="security" class="tab">Security
+          <span id="badge-sec" class="tab-badge tab-badge-red" hidden></span></button>
+        <button type="button" data-tab="logins" class="tab">Logins</button>
+        <button type="button" data-tab="settings" class="tab">Settings</button>
+      </div>
+    </nav>
+
+    <main class="wrap admin-main">
+      <!-- overview -->
+      <section id="tab-overview" class="tabpane">
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Views — last 30 days</h2>
+            <span class="card-meta" id="ov-updated"></span>
+          </div>
+          <div id="chart" class="chart"></div>
+        </div>
+        <div class="duo">
+          <div class="card">
+            <div class="card-head"><h2>Top pages</h2><span class="card-meta">30 days</span></div>
+            <div id="top-pages" class="toplist"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Recent admin logins</h2>
+              <button type="button" class="text-link sm" data-goto="logins">All logins →</button>
+            </div>
+            <div id="recent-logins" class="toplist"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- views -->
+      <section id="tab-views" class="tabpane" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Recent page views</h2>
+            <button id="views-export" type="button" class="btn btn-quiet btn-sm">Export CSV</button>
+          </div>
+          <p id="views-empty" class="empty" hidden>No views yet — open the site and the next refresh fills this table.</p>
+          <div class="table-scroll">
+            <table class="table">
+              <thead>
+                <tr><th>Time</th><th>IP</th><th>Path</th><th>User agent</th><th>Referrer</th></tr>
+              </thead>
+              <tbody id="views-body"></tbody>
+            </table>
+          </div>
+          <button id="views-more" type="button" class="text-link" hidden>Load more</button>
+        </div>
+      </section>
+
+      <!-- inquiries -->
+      <section id="tab-inquiries" class="tabpane" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Inquiries</h2>
+            <div class="head-tools">
+              <select id="inq-status-filter" class="select">
+                <option value="all">All statuses</option>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="converted">Converted</option>
+                <option value="rejected">Rejected</option>
+              </select>
+              <input id="inq-search" class="search" type="search" placeholder="Search name, phone, message…">
+              <button id="inq-export" type="button" class="btn btn-quiet btn-sm">Export CSV</button>
+            </div>
+          </div>
+          <p id="inq-empty" class="empty" hidden>No inquiries yet — they land here when the site form is submitted.</p>
+          <div class="table-scroll">
+            <table class="table">
+              <thead>
+                <tr><th>Name</th><th>Phone</th><th>Product</th><th>Message</th><th>Status</th><th>When</th><th></th></tr>
+              </thead>
+              <tbody id="inq-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- security -->
+      <section id="tab-security" class="tabpane" hidden>
+        <div class="duo">
+          <div class="card grow">
+            <div class="card-head">
+              <h2>Security events</h2>
+              <button id="sec-export" type="button" class="btn btn-quiet btn-sm">Export CSV</button>
+            </div>
+            <p id="sec-empty" class="empty" hidden>No security events — all quiet.</p>
+            <div class="table-scroll">
+              <table class="table">
+                <thead>
+                  <tr><th>Time</th><th>Sev</th><th>Type</th><th>IP</th><th>Detail</th><th></th></tr>
+                </thead>
+                <tbody id="sec-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="card-head"><h2>Top offenders</h2><span class="card-meta">24 h</span></div>
+              <div id="top-offenders" class="toplist"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Auto-block</h2></div>
+              <label class="toggle">
+                <input type="checkbox" id="auto-block-toggle">
+                <span>Block IPs after repeated high-severity events</span>
+              </label>
+              <div class="setting-row">
+                <label for="block-hours">Block duration</label>
+                <select id="block-hours" class="select">
+                  <option value="24">24 hours</option>
+                  <option value="72" selected>72 hours</option>
+                  <option value="168">7 days</option>
+                </select>
+              </div>
+              <form id="manual-block" class="setting-row">
+                <input id="manual-block-ip" class="input" type="text" placeholder="e.g. 203.0.113.9" spellcheck="false">
+                <button type="submit" class="btn btn-quiet btn-sm">Block IP</button>
+              </form>
+              <p id="block-msg" class="fine-print" role="status"></p>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Blocked IPs</h2></div>
+              <div id="blocklist" class="blocklist"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- logins -->
+      <section id="tab-logins" class="tabpane" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Admin logins</h2>
+            <button id="logins-export" type="button" class="btn btn-quiet btn-sm">Export CSV</button>
+          </div>
+          <p id="logins-empty" class="empty" hidden>No logins yet.</p>
+          <div class="table-scroll">
+            <table class="table">
+              <thead>
+                <tr><th>Time</th><th>IP</th><th>Outcome</th><th>User agent</th></tr>
+              </thead>
+              <tbody id="logins-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- settings -->
+      <section id="tab-settings" class="tabpane" hidden>
+        <div class="duo">
+          <div class="card grow">
+            <div class="card-head"><h2>Change password</h2></div>
+            <form id="pw-form" class="pw-form">
+              <div class="field">
+                <label for="pw-current">Current password</label>
+                <input type="password" id="pw-current" autocomplete="current-password" required>
+              </div>
+              <div class="field">
+                <label for="pw-new">New password</label>
+                <input type="password" id="pw-new" autocomplete="new-password" minlength="10" required>
+                <small class="hint">10+ characters, at least one letter and one digit.</small>
+              </div>
+              <div class="field">
+                <label for="pw-new2">Repeat new password</label>
+                <input type="password" id="pw-new2" autocomplete="new-password" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Update password</button>
+              <p id="pw-msg" class="fine-print" role="status"></p>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>This session</h2></div>
+            <div id="session-info" class="session-info"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

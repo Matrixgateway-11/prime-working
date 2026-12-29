@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+  <!-- pulse-wave mark: squares stepping up like a heartbeat -->
+  <g fill="none">
+    <rect x="330" y="180" width="34" height="34" rx="9" stroke="#142A3E" stroke-width="6"/>
+    <rect x="372" y="150" width="52" height="52" rx="13" stroke="#3B79B4" stroke-width="7"/>
+    <rect x="432" y="110" width="84" height="84" rx="20" stroke="#E07B39" stroke-width="9"/>
+    <rect x="534" y="150" width="46" height="46" rx="12" stroke="#A5D149" stroke-width="7"/>
+    <rect x="588" y="178" width="28" height="28" rx="8" stroke="#142A3E" stroke-width="5"/>
+  </g>
+  <!-- wordmark -->
+  <text x="450" y="342" font-family="'Inter','Segoe UI',system-ui,sans-serif" font-size="132" font-weight="700" letter-spacing="-2" fill="#142A3E" text-anchor="middle">prime</text>
+  <!-- subline -->
+  <text x="452" y="404" font-family="'Inter','Segoe UI',system-ui,sans-serif" font-size="32" font-weight="500" fill="#4B5E70" text-anchor="middle" letter-spacing="17">COWORKING</text>
+</svg>

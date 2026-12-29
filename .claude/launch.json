@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "prime-working",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["admin/server.py"],
+      "port": 8642,
+      "cwd": "/Users/bala/prime-working"
+    }
+  ]
+}

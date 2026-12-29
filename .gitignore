@@ -1,0 +1,4 @@
+# admin analytics DB — contains inquiries (PII); the server recreates it on first start
+admin/data/
+
+.DS_Store
