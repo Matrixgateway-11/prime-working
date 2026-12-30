@@ -64,9 +64,26 @@ Ref:     ${ref}
     return { ok: res.ok, via: "resend" };
   }
 
-  // No email backend configured — log only.
-  console.log("inquiry (unconfigured):", JSON.stringify({ ...form, ua, ref }).slice(0, 4000));
-  return { ok: true, via: "log-only" };
+  // Fallback: Formsubmit.co (no account needed). First submission from
+  // formsubmit.co sends a one-time activation email to the recipient;
+  // until that link is clicked, submissions are held on formsubmit.co.
+  const to = process.env.INQUIRY_TO || "contact@primework.in";
+  const res = await fetch("https://formsubmit.co/ajax/" + to, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      name: cap(form, "name"),
+      email: cap(form, "email"),
+      phone: cap(form, "phone"),
+      company: cap(form, "company"),
+      product: cap(form, "product"),
+      duration: cap(form, "duration"),
+      message: cap(form, "message"),
+      "user agent": ua,
+      referrer: ref,
+    }),
+  });
+  return { ok: res.ok, via: "formsubmit" };
 }
 
 export default async function handler(req, res) {
